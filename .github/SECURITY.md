@@ -53,4 +53,4 @@ Note that the leak detection stabilises much quicker if any supporting class or 
 
 ## After submitting a report
 
-We are extremely under-resourced. Where I live, the average 12 year old gets the same in pocket money as we each get to maintain `ujson`. Please do not make this worse by badgering us with requests for fix timelines. The answer will always be "I have no idea but this conversation is making it later".
+We are extremely under-resourced. Please do not make this worse by badgering us with requests for fix timelines. The answer will always be "I have no idea but this conversation is making it later".

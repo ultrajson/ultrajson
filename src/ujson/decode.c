@@ -855,6 +855,12 @@ PyObject* ujson_loads(PyObject* self, PyObject *args, PyObject *kwargs)
     }
     raw = buffer.buf;
     sarg_length = buffer.len;
+    // Like json.loads(), skip a UTF-8 BOM at the start of bytes input.
+    if (sarg_length >= 3 && memcmp(raw, "\xef\xbb\xbf", 3) == 0)
+    {
+      raw += 3;
+      sarg_length -= 3;
+    }
   }
   else
   {

@@ -997,6 +997,14 @@ def test_decode_bad_utf8_string(x, error):
         ujson.loads(b'"' + x)
 
 
+@pytest.mark.parametrize("cls", [bytes, bytearray])
+def test_decode_utf8_bom(cls):
+    # json.loads() skips a UTF-8 BOM on bytes input, but not on str
+    assert ujson.loads(cls(b'\xef\xbb\xbf{"a": 1}')) == {"a": 1}
+    with pytest.raises(ujson.JSONDecodeError):
+        ujson.loads("\ufeff{}")
+
+
 @pytest.mark.parametrize(
     "test_input, expected",
     [

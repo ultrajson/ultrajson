@@ -889,6 +889,10 @@ def test_decode_range_raises(test_input, expected):
         ('"\\x41"', ujson.JSONDecodeError),  # hex escape (Python syntax, not JSON)
         ('"\\0"', ujson.JSONDecodeError),  # octal-style escape (not JSON)
         ('"\\a"', ujson.JSONDecodeError),  # Python bell escape (not JSON)
+        ("-", ujson.JSONDecodeError),  # minus sign with no digits
+        ("[-]", ujson.JSONDecodeError),  # minus sign with no digits in array
+        ('{"a":-}', ujson.JSONDecodeError),  # minus sign with no digits in object
+        ("[-,1]", ujson.JSONDecodeError),  # minus sign followed by comma
     ],
 )
 def test_decode_raises(test_input, expected):
@@ -1097,14 +1101,14 @@ def test_special_singletons():
         ("I", "Unexpected character .* 'Infinity'"),
         ("Inf", "Unexpected character .* 'Infinity'"),
         ("InfinitY", "Unexpected character .* 'Infinity'"),
-        ("-i", "Trailing data"),
+        ("-i", "Unexpected character .* 'number'"),
         ("-I", "Unexpected character .* '-Infinity'"),
         ("-Inf", "Unexpected character .* '-Infinity'"),
         ("-InfinitY", "Unexpected character .* '-Infinity'"),
-        ("- i", "Trailing data"),
-        ("- I", "Trailing data"),
-        ("- Inf", "Trailing data"),
-        ("- InfinitY", "Trailing data"),
+        ("- i", "Unexpected character .* 'number'"),
+        ("- I", "Unexpected character .* 'number'"),
+        ("- Inf", "Unexpected character .* 'number'"),
+        ("- InfinitY", "Unexpected character .* 'number'"),
     ],
 )
 def test_incomplete_special_inputs(test_input, expected_message):

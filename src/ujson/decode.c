@@ -95,6 +95,7 @@ static FASTCALL_ATTR PyObject *FASTCALL_MSVC decode_numeric (struct DecoderState
 {
   int intNeg = 1;
   bool hasError = false;
+  bool hasDigits = false;
   uint64_t intValue;
   uint64_t addIntValue;
   int chr;
@@ -143,6 +144,7 @@ static FASTCALL_ATTR PyObject *FASTCALL_MSVC decode_numeric (struct DecoderState
       case '8':
       case '9':
       {
+        hasDigits = true;
         // check whether multiplication would be out of bounds
         if (intValue > overflowLimit)
         {
@@ -175,6 +177,10 @@ static FASTCALL_ATTR PyObject *FASTCALL_MSVC decode_numeric (struct DecoderState
 
       default:
       {
+        if (!hasDigits)
+        {
+          return SetError(ds, -1, "Unexpected character found when decoding 'number'");
+        }
         if (hasError)
         {
           char *strStart = ds->start;

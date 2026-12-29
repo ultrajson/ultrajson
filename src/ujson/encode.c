@@ -1652,6 +1652,11 @@ static void encode(PyObject *obj, JSONObjectEncoder *enc, const char *name, size
 
         if(res < 0)
         {
+          /*
+          As for JT_INVALID, there should already be an exception at the Python level.
+          Set the errorMsg too, so that the enclosing arrays and objects stop.
+          */
+          SetError (obj, enc, "Could not get the next item of a dict");
           Object_iterEnd(obj, &tc);
           Object_endTypeContext(obj, &tc);
           enc->level--;

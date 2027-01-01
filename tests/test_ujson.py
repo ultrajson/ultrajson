@@ -724,6 +724,27 @@ def test_sort_keys_unordered():
         ujson.dumps([[0] * 100000, data], sort_keys=True)
 
 
+def test_dict_key_error_stops_encoding():
+    class BadKey:
+        def __str__(self):
+            raise NotImplementedError
+
+    calls = []
+
+    # Encoding the 2**64 clears the Python exception if it gets that far.
+    for after in 2**64, [2**64], {"a": 2**64}:
+        with pytest.raises(TypeError, match="not supported between"):
+            ujson.dumps([{"a": 1, 1: 2}, after], sort_keys=True)
+        with pytest.raises(TypeError, match="not supported between"):
+            ujson.dumps({"a": {"a": 1, 1: 2}, "b": after}, sort_keys=True)
+        with pytest.raises(NotImplementedError):
+            ujson.dumps([{BadKey(): 1}, after])
+
+    with pytest.raises(NotImplementedError):
+        ujson.dumps([{BadKey(): 1}, object()], default=calls.append)
+    assert calls == []
+
+
 @pytest.mark.parametrize(
     "test_input",
     [

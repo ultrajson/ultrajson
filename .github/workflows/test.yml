@@ -17,7 +17,6 @@ jobs:
         python-version:
           - "graalpy-25"
           - "pypy3.12"
-          - "pypy3.11"
           - "3.15t"
           - "3.15"
           - "3.14t"

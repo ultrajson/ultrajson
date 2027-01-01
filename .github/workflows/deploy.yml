@@ -17,8 +17,8 @@ permissions:
   contents: read
 
 env:
-  EXPECTED_DISTS: 112
-  EXPECTED_WHEELS_SHA: 1a1259fc092e8ed4182337b93b94de7328f7cde4
+  EXPECTED_DISTS: 107
+  EXPECTED_WHEELS_SHA: a739cdd1d1e5be9c28d2b4cfcaedd63e887836ac
   FORCE_COLOR: 1
 
 jobs:
@@ -88,7 +88,7 @@ jobs:
           # Skip EOL Python versions and macOS x86_64 GraalPy, which times out
           # during first-time interpreter discovery on GitHub Actions runners.
           # The manylinux2014 batch also skips musllinux, PyPy and GraalPy 3.13 (2_28 batch).
-          CIBW_SKIP: "gp311* gp*-macosx_x86_64 pp*-manylinux_i686 ${{ matrix.cibw_skip_extra }}"
+          CIBW_SKIP: "gp311* pp311* gp*-macosx_x86_64 pp*-manylinux_i686 ${{ matrix.cibw_skip_extra }}"
           # Run the test suite after each build.
           CIBW_TEST_REQUIRES: "pytest"
           CIBW_TEST_COMMAND: pytest {package}/tests
